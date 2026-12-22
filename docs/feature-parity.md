@@ -93,6 +93,7 @@ Shortcuts: the web uses native's shortcuts with ⌘ as Ctrl off a Mac and ⌃ as
 | Feature | Mac | Web | Status |
 |---|---|---|---|
 | Quick Capture | Global hotkey, menu bar | ⌥⌘C in the app (`quickCapture`) | Parity |
+| Open Quick Capture via `noteit://quick-capture` | macOS app link, including Dockshape hot corners | In-app shortcut only | Native-only: uses Launch Services and a floating macOS panel |
 | Quick Capture offers a reminder for a dated first line | Yes | Yes, the same offer and `@remind(…)` | Parity |
 | Capture Selection, Services › Capture to NoteIt | Yes | Install the web app (PWA) and share to it is a possible equivalent | Native-only by design |
 | Menu bar panel | Yes | — | Native-only by design |

@@ -72,6 +72,16 @@ final class QuickCaptureController: NSObject, NSWindowDelegate {
         isVisible ? dismiss() : show()
     }
 
+    func presentFromLink() {
+        // A second visit should keep the insertion point and notebook intact.
+        // During dismissal the key monitor is already gone; show cancels that dismissal.
+        if let panel, panel.isVisible, keyMonitor != nil {
+            panel.makeKeyAndOrderFront(nil)
+            return
+        }
+        show()
+    }
+
     /// Shows the panel. An unsaved draft is kept until it is saved or explicitly discarded;
     /// an explicit `title`/`body` payload fills empty fields and is appended to an existing body.
     func show(title: String? = nil, body: String? = nil) {

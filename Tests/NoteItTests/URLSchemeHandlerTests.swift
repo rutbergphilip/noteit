@@ -283,6 +283,22 @@ final class URLSchemeHandlerTests: XCTestCase {
         XCTAssertEqual(searches, ["Plan", "Nothing", "Nothing", "Plan"])
     }
 
+    func testQuickCaptureOnlyPresentsThePanel() async {
+        let registry = URLRouteRegistry()
+        var presentations = 0
+        registry.registerQuickCapture { presentations += 1 }
+        let (handler, _) = makeHandler(registry: registry)
+        await open(handler, "noteit://quick-capture")
+        XCTAssertEqual(presentations, 1)
+        await open(handler, "noteit://quick-capture?text=hello")
+        await open(handler, "noteit://quick-capture/save")
+        await open(handler, "noteit://quick-capture?x-success=https://example.com")
+        XCTAssertEqual(presentations, 1)
+        XCTAssertTrue(callbacks.isEmpty)
+        XCTAssertTrue(questions.isEmpty)
+        XCTAssertTrue(notices.isEmpty)
+    }
+
     func testRegisteredHostDispatches() async {
         let registry = URLRouteRegistry()
         var received: [URL] = []

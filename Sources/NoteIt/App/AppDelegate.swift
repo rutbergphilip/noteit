@@ -37,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             PrefKey.spotlightEnabled: true,
             PrefKey.spotlightIncludesText: true,
         ])
+        URLRouteRegistry.shared.registerQuickCapture { QuickCaptureController.shared.presentFromLink() }
         URLSchemeHandler.shared.install()
         applyActivationPolicy()
     }

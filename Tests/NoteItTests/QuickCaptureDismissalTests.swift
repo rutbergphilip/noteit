@@ -19,6 +19,30 @@ final class QuickCaptureDismissalTests: XCTestCase {
         QuickCaptureVisibility.shared.isCapturing = false
     }
 
+    func testCaptureLinkResumesAndKeepsVisibleDraft() async throws {
+        guard ProcessInfo.processInfo.environment["NOTEIT_DATA_DIR"]?.isEmpty == false else {
+            throw XCTSkip("Run with a scratch library to exercise the native panel")
+        }
+        let controller = QuickCaptureController()
+        defer { controller.discard() }
+        let registry = URLRouteRegistry()
+        registry.registerQuickCapture { controller.presentFromLink() }
+        let present = try XCTUnwrap(registry.handler(for: "quick-capture"))
+        let link = try XCTUnwrap(URL(string: "noteit://quick-capture"))
+        present(link)
+        controller.model.body = "Draft in progress"
+        let generation = controller.presentationGeneration
+        present(link)
+        XCTAssertTrue(controller.isVisible)
+        XCTAssertEqual(controller.presentationGeneration, generation)
+        controller.dismiss()
+        present(link)
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertTrue(controller.isVisible)
+        XCTAssertEqual(controller.model.body, "Draft in progress")
+        XCTAssertEqual(controller.presentationGeneration, generation + 1)
+    }
+
     func testStaleDismissalKeepsReopenedPanel() {
         let controller = QuickCaptureController()
         controller.beginPresentation()

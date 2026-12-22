@@ -7,6 +7,10 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Added
+
+- On Mac, `noteit://quick-capture` opens Quick Capture or resumes its draft. Use it from a Dockshape hot corner without passing note text between apps.
+
 ## [0.7.0] - 2026-10-27
 
 ### Added

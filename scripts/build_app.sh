@@ -137,6 +137,7 @@ plist_bool() { plutil -replace "$1" -bool "$2" "$PLIST"; }
 plist_str CFBundleDevelopmentRegion "en"
 plist_str CFBundleExecutable "$APP_NAME"
 plist_str CFBundleIdentifier "$BUNDLE_ID"
+plist_bool NoteItSupportsQuickCaptureURL YES
 plist_str CFBundleName "$APP_NAME"
 plist_str CFBundleDisplayName "$APP_NAME"
 plist_str CFBundlePackageType "APPL"

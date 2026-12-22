@@ -6,6 +6,15 @@ import NoteItCore
 @MainActor final class URLRouteRegistry {
     static let shared = URLRouteRegistry()
 
+    // Presentation only. Never accept draft text, perform a save or return a callback.
+    func registerQuickCapture(_ present: @escaping @MainActor () -> Void) {
+        register(host: "quick-capture") { url in
+            guard ["noteit://quick-capture", "noteit://quick-capture/"].contains(url.absoluteString.lowercased())
+            else { return }
+            present()
+        }
+    }
+
     /// Gets the whole URL, fragment included.
     typealias Handler = @MainActor (URL) -> Void
 
